@@ -1,0 +1,10 @@
+{
+  "plugins": [
+    { "filename": "tournament_access.py", "runtime": "minqlx" },
+    { "filename": "chat_rcon.py", "runtime": "minqlx" },
+    { "filename": "chat_rcon_acl.py", "runtime": "minqlx" },
+    { "filename": "lobby.py", "runtime": "minqlx" },
+    { "filename": "match_restore_util.py", "runtime": "minqlx" },
+    { "filename": "match_restore_lab.py", "runtime": "minqlx" }
+  ]
+}

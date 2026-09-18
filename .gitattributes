@@ -1,0 +1,6 @@
+# These plugins deploy to Linux QL hosts (minqlx runtime pool). Normalize to
+# LF regardless of platform or per-user core.autocrlf, the same convention
+# qlsm itself uses for ql-assets/data/minqlx-plugins/.
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
