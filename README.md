@@ -43,24 +43,22 @@ download whichever of `tournament_access.py` / `chat_rcon.py` +
 `match_restore_lab.py` you want -- they land in the operator tier of the
 `minqlx` pool (`data/shared-plugins/minqlx/` on the qlsm host).
 
-## match_restore.py: copy it by hand
+## match_restore: use ql-server-plugins
 
-`match_restore.py` and the whole `restore/` directory need to be copied
-together into `ql-assets/data/minqlx-plugins/` on the qlsm host (or
-committed there directly, the way it used to live inside qlsm's own repo) --
-there's no repository-download path for it today. `match_restore.ql-plugin.json`
-travels with it the same way the other sidecars do.
+`match_restore` is published, with install instructions and a release zip, in
+[ql-server-plugins](https://github.com/alexeytihomirov/ql-server-plugins). It
+needs no patched engine there: it was tested on plain
+[tjone270/minqlxtended](https://github.com/tjone270/minqlxtended) v1.1.1.
 
-`match_restore_util.py` and `match_restore_lab.py` (both loadable via the
-repository feature above) are optional companions `match_restore.py` itself
-imports/complements -- copy them in too if you want the util helpers active or
-the lab/debug command set.
+The `match_restore*.py` files and `restore/` in this repository are an older copy
+and are not updated any more. `match_restore_lab.py` goes with that old copy
+only.
 
 ## Requires qlsm's own minqlxtended fork
 
 These plugins assume the native engine work shipped in
 [alexeytihomirov/minqlxtended](https://github.com/alexeytihomirov/minqlxtended)
-(qlsm's `minqlxtended-patched` runtime) -- e.g. `match_restore.py`'s native
-`map_entities()` call, and the per-match demo capture cvars
-(`sv_demoRecord`/`sv_demoCut`) documented in qlsm's own cvar catalog. They
-were not verified against plain `minqlx` or vanilla `minqlxtended`.
+(qlsm's `minqlxtended-patched` runtime) -- e.g. the per-match demo capture
+cvars (`sv_demoRecord`/`sv_demoCut`) documented in qlsm's own cvar catalog.
+They were not verified against plain `minqlx` or vanilla `minqlxtended`. This
+does not apply to `match_restore`, see above.
